@@ -281,16 +281,16 @@ def _get_metrics(pred, confidences_path, model_path, chain_pair_iptm):
     N_DIGITS = 4
     scores = collections.OrderedDict([
         # contact_probs-based
-        ('chain_pair_contact_probs_count',  chain_pair_reduce(np.sum, chain_ids, (contact_probs >= .5) * isin_8A)),
         ('chain_pair_contact_probs_max',    np.round(chain_pair_reduce(np.max, chain_ids, contact_probs), 2)),
+        ('chain_pair_contact_probs_sum',    np.round(chain_pair_reduce(np.sum, chain_ids, contact_probs), 2)),
         # pLDDT-based
         ('chain_pair_iplddt',               np.round(ptm_symm(chain_pair_reduce(iplddt, chain_ids, isin_8A, plddt_row, plddt_col)), N_DIGITS)),
         ('chain_pair_pdockq',               np.round(ptm_symm(chain_pair_reduce(pdockq, chain_ids, isin_8A, plddt_row, plddt_col)), N_DIGITS)),
         # PAE-based
         ('chain_pair_ipsae',                np.round(ptm_symm(chain_pair_reduce(functools.partial(ipsae, pae_cutoff=10), chain_ids, pae)), N_DIGITS)),
         ('chain_pair_ipsae_nz',             np.round(ptm_symm(chain_pair_reduce(functools.partial(ipsae_nz, pae_cutoff=10), chain_ids, pae)), N_DIGITS)),
-        # other
         ('chain_pair_iptm_corrected',       np.round(chain_pair_iptm_corrected, N_DIGITS)),
+        # other
         ('chain_pair_has_clash',            np.array([ [clash(chain1, chain2) for chain2 in chains ] for chain1 in chains ])),
     ])
     return scores
