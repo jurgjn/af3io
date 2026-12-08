@@ -2,7 +2,7 @@
 This project adheres to **YY.M.MICRO**-style [Calendar Versioning](https://calver.org/), e.g. 26.10 or 26.10.1. 
 
 ## [Unreleased]
-- Added `compress`, `decompress` and `info` to store predictions (directories, archives) in a single compressed squashfs image (`.af3io.sqfs`), with a Python API to read them
+- Added experimental `compress`, `decompress` and `info` to store predictions (directories, archives) in a single compressed squashfs image (`.af3io.sqfs`), with a Python API to read them
 - Removed the experimental `confidences-compress`/`confidences-decompress` (replaced by `compress`), and the `zarr` dependency
 - Fixed `summary-confidences` failing on predictions with ligands, ions, nucleic acids, glycans or modified residues: structure-based scores are now computed per AlphaFold 3 token, and ipTM reported as null is kept as NaN
 
