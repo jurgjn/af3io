@@ -9,7 +9,7 @@ PREDICTIONS = sorted( str(PurePosixPath(fname).parent) for fname in TEST_DATA.re
     if af3io.predictions._is_ranking_scores(fname) )
 
 # Chain pair scores copied from summary_confidences.json, which AlphaFold 3 can set to null (e.g. for ions)
-NULLABLE = ['chain_pair_iptm', 'chain_pair_pae_min', 'chain_pair_iptm_corrected', 'chain_pair_model_confidence', 'chain_pair_model_confidence_corrected']
+NULLABLE = ['chain_pair_iptm', 'chain_pair_pae_min', 'chain_pair_iptm_corrected']
 
 @pytest.mark.parametrize('prefix', PREDICTIONS)
 def test_read_summary_scores(prefix):

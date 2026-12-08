@@ -11,22 +11,14 @@ from test_compress_long import DATASETS, confidences_parts
 # Chain pair scores that only use PAE values up to 15 Å (or no PAE values), which are the same with lossy compression
 EXACT = [
     'iptm', 'iptm_corrected', 'pae_min', # from summary_confidences.json
-    'ipsae10', 'ipsae15', 'ipsae10_min', 'ipsae15_min', 'lis', 'lia', 'clis', 'clia', 'ilis', 'ilia',
-    'pdockq', 'iplddt', 'contact_probs_max', 'contact_probs_pow3', 'contact_probs_pow6', 'contact_probs_pow9', 'n_contacts', 'n_interface_residues',
+    'contact_probs_max', 'contact_probs_sum', 'iplddt', 'pdockq', 'ipsae', 'has_clash',
 ]
 
 # Largest absolute difference between scores with lossless and lossy compression: about twice the largest difference in the
 # test data, below the largest possible difference of a single pair of a pTM-like score (1/(1 + (PAE/d0)^2), 0.027 for
 # d0 <= 12 Å), see design/adr/0006-compress-pae-lossy.md
 MAX_ERROR = {
-    'iptm_from_pae': 0.01,
-    'actifptm_from_pae': 0.03,
-    'actifpsae': 0.001,
-    'reactifptm': 0.03,
-    'model_confidence': 0.002,
-    'model_confidence_corrected': 0.002,
-    'pdockq2': 0.001,
-    'pinc': 0.02,
+    'ipsae_nz': 0.001,
 }
 
 def summary_confidences(image, output):

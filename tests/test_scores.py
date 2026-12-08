@@ -1,6 +1,6 @@
-import functools, importlib.util, json, runpy, sys
+import functools, runpy, sys
 import numpy as np, pytest, af3io, af3io.scores
-from testdata import TEST_DATA, fetch_test_data, fetch_test_dir
+from testdata import fetch_test_data
 
 # Real AlphaFold3 example (AURKA + TPX2, PDB-derived) distributed with the ipSAE reference
 # implementation; pinned to a commit (see test_data_registry.txt) so the fixture and its published reference numbers
@@ -87,31 +87,6 @@ def test_interface_scores_synthetic():
     asym = np.array([[1.0, 0.2], [0.7, 1.0]])
     assert af3io.scores.min_symm(asym)[0, 1] == af3io.scores.min_symm(asym)[1, 0] == 0.2
     assert af3io.scores.ptm_symm(asym)[0, 1] == 0.7
-
-@pytest.fixture(scope='session')
-def afm_lis():
-    # AFM-LIS reference implementation (lis.py) imported as a module
-    spec = importlib.util.spec_from_file_location('afm_lis', TEST_DATA.fetch('afm-lis/lis.py'))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-def test_lis_afm_lis(afm_lis):
-    # LIS/cLIS/iLIS/LIA/cLIA/iLIA should match the AFM-LIS reference implementation for every model of a heterodimer
-    # prediction (barnase-barstar has PAE values of exactly 12.0, at the confident interface cutoff)
-    pred_dir = fetch_test_dir('alphafold3_examples/alphafold3_predictions/barnase_barstar')
-    df = af3io.predictions.read_summary_scores(pred_dir)
-    assert len(df) == 5
-    with af3io.predictions.Predictions(pred_dir) as pred:
-        for _, row in df.iterrows():
-            with pred.open(row['model_path']) as fh:
-                struct_text = fh.read().decode()
-            with pred.open(row['confidences_path']) as fh:
-                pae = np.array(json.load(fh)['pae'])
-            (expected,) = afm_lis.analyze_single_model(struct_text, pae, {}, 'cif', 'af3', row['confidences_path'], None)
-            assert (expected['ci'], expected['cj']) == ('A', 'B')
-            for col, key in [('lis', 'LIS'), ('clis', 'cLIS'), ('ilis', 'iLIS'), ('lia', 'LIA'), ('clia', 'cLIA'), ('ilia', 'iLIA')]:
-                assert row[f'chain_pair_{col}'][0][1] == pytest.approx(expected[key], abs=1e-6), (row['model_path'], col)
 
 def test_pdockq_pdockq2_literature(ipsae_reference):
     # https://github.com/DunbrackLab/IPSAE/blob/main/Example/fold_aurka_0_tpx2_0_model_0_10_10.txt

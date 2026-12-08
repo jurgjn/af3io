@@ -349,8 +349,6 @@ mgen_pools_5k_top3/pools_5k_070f28a/seed-4_sample-3/summary_confidences.json.zst
 mgen_pools_5k_top3/pools_5k_070f28a/seed-4_sample-4/confidences.json.zst sha256:66144c8e488b494438657b0e4f32936556ff701fd07b892a14268304018d1d0e
 mgen_pools_5k_top3/pools_5k_070f28a/seed-4_sample-4/model.cif.zst sha256:856dfb25e18fba01f801c14c4c2b2d6707e82b6c2ba904dbdb41c9160264d58a
 mgen_pools_5k_top3/pools_5k_070f28a/seed-4_sample-4/summary_confidences.json.zst sha256:fd4873131913ca4e9bdb23dcc6e8bc43f854b633b16c978e0c09d101214d889b
-# AFM-LIS reference implementation (https://github.com/flyark/AFM-LIS via fork jurgjn/AFM-LIS, pinned to a commit)
-afm-lis/lis.py sha256:885bdb8e5182c2c1f9306ee7eae1c67c885bef1332c5df7016d9ab1876ece6b7 https://raw.githubusercontent.com/jurgjn/AFM-LIS/9921567e186e0caa14cdbcd6bc51b9b02b36e36d/lis.py
 # IPSAE reference implementation and example (https://github.com/DunbrackLab/IPSAE via fork jurgjn/IPSAE, pinned to a commit)
 ipsae/ipsae.py sha256:10cf9b08c68c91e06cb28526cf2026f47a3980c9048fd3226d13e3304eaf1c27 https://raw.githubusercontent.com/jurgjn/IPSAE/6174cf9e71cb1bd660cc805856a18c4871a6dec3/ipsae.py
 ipsae/fold_aurka_0_tpx2_0_full_data_0.json sha256:419dba4195671c4f710f12441a1bce09211adbb4196ed788c8146c2a6f06ed49 https://raw.githubusercontent.com/jurgjn/IPSAE/6174cf9e71cb1bd660cc805856a18c4871a6dec3/Example/fold_aurka_0_tpx2_0_full_data_0.json
